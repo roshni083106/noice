@@ -1,5 +1,5 @@
 -- =============================================================================
--- Noise Storefront — Complete Supabase PostgreSQL Schema
+-- Deep Sound Storefront — Complete Supabase PostgreSQL Schema
 -- Run this script in: Supabase Dashboard -> SQL Editor -> New Query
 --
 -- Covers:
@@ -62,7 +62,7 @@ create table if not exists public.user_settings (
   cookie_analytics boolean not null default false,
   cookie_marketing boolean not null default false,
   -- Appearance
-  theme text not null default 'christmas' check (theme in ('christmas', 'light', 'dark')),
+  theme text not null default 'light' check (theme in ('christmas', 'light', 'dark')),
   language text not null default 'en-IN',
   currency text not null default 'INR',
   updated_at timestamptz not null default now()
@@ -312,6 +312,7 @@ grant execute on function public.is_admin() to anon, authenticated;
 create or replace function public.touch_updated_at()
 returns trigger
 language plpgsql
+set search_path = public
 as $$
 begin
   new.updated_at = now();
@@ -369,6 +370,8 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
 after insert on auth.users
 for each row execute function public.handle_new_user();
+
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
 
 -- =============================================================================
 -- SCHEMA & TABLE GRANTS (Required for PostgREST / anon & authenticated roles)
