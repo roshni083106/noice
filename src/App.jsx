@@ -17,6 +17,7 @@ import SettingsView from './components/SettingsView.jsx';
 import AdminView from './components/AdminView.jsx';
 import Footer from './components/Footer.jsx';
 import Toast from './components/Toast.jsx';
+import MobileBottomNav from './components/MobileBottomNav.jsx';
 
 function StoreShell() {
   const { view } = useStore();
@@ -49,6 +50,7 @@ function StoreShell() {
       <BagDrawer />
       <WishlistDrawer />
       <Toast />
+      <MobileBottomNav />
     </div>
   );
 }

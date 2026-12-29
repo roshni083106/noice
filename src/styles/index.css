@@ -7187,3 +7187,300 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE PERFECTION (Desktop + Mobile Seamless)
+   ========================================================================== */
+html,
+body,
+.app-shell,
+.app-main-col {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+.table-wrap {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 960px) {
+  .ds-hero {
+    padding: 18px 0 36px;
+  }
+
+  .ds-hero-copy {
+    padding: 0 0 18px;
+    max-width: none;
+    text-align: left;
+  }
+
+  .ds-hero-title {
+    font-size: clamp(36px, 9vw, 52px);
+  }
+
+  .ds-hero-subtitle {
+    font-size: 16px;
+    margin: 6px 0 12px;
+  }
+
+  .ds-topbar {
+    height: 60px;
+  }
+
+  :root {
+    --topbar-h: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Frosted 3D glass bottom navigation bar for thumb-friendly mobile use */
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 44;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    background-color: var(--glass-bg-strong);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    border-top: 1px solid var(--glass-edge);
+    box-shadow:
+      0 -8px 28px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 var(--glass-border);
+  }
+
+  .mob-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 46px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    position: relative;
+  }
+
+  .mob-tab.active {
+    color: var(--ink);
+  }
+
+  .mob-tab.active::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    width: 24px;
+    height: 2px;
+    background-color: var(--accent);
+  }
+
+  .mob-bag-icon-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .mob-bag-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: 999px;
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Leave breathing room so bottom nav never overlaps footer or toast */
+  .site-footer {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .toast {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 28px);
+    text-align: center;
+  }
+
+  /* Prevent iOS auto-zoom on form fields */
+  input[type='text'],
+  input[type='email'],
+  input[type='password'],
+  input[type='tel'],
+  input[type='number'],
+  input[type='search'],
+  input[type='date'],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  /* Swipeable horizontal category filter tabs instead of wrapping stack */
+  .ds-filter-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    gap: 18px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ds-filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ds-filter-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .ds-sort-select {
+    width: 100%;
+  }
+
+  .ds-section {
+    padding: 46px 0;
+  }
+
+  .ds-section-head {
+    margin-bottom: 22px;
+  }
+
+  .ds-catalog-toolbar {
+    margin-bottom: 22px;
+  }
+
+  .drawer-panel {
+    max-width: 100%;
+    width: 100%;
+    border-left: none;
+  }
+
+  .side-nav {
+    width: min(86vw, 300px);
+  }
+
+  /* Keep the floating left-edge handle unobtrusive on mobile */
+  .edge-drag-handle {
+    top: 62%;
+    width: 16px;
+    padding: 8px 0;
+    opacity: 0.72;
+  }
+
+  .edge-drag-label {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 14px;
+  }
+
+  .ds-topbar .topbar-inner {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .ds-wordmark {
+    font-size: 18px;
+  }
+
+  .topbar-actions {
+    gap: 2px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ds-hero-shell {
+    padding: 0 12px;
+  }
+
+  .ds-hero-stage {
+    padding: 20px 16px 68px;
+  }
+
+  .ds-hero-img {
+    max-width: 260px;
+  }
+
+  .ds-hero-thumb {
+    width: 58px;
+    height: 58px;
+  }
+
+  .ds-product-grid {
+    gap: 10px;
+  }
+
+  .ds-product-title {
+    font-size: 16px;
+  }
+
+  .ds-product-tagline {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .ds-price-now {
+    font-size: 16px;
+  }
+
+  .ds-product-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .ds-card-btn-primary,
+  .ds-card-btn-secondary {
+    height: 38px;
+    font-size: 10px;
+  }
+
+  .ds-editorial-banner {
+    padding: 22px 16px 68px;
+    gap: 20px;
+  }
+
+  .pdp-price {
+    font-size: 26px;
+  }
+
+  .detail-buy-row {
+    grid-template-columns: 1fr;
+  }
+
+  .qty-stepper {
+    justify-content: space-between;
+  }
+
+  .portal-header {
+    padding: 16px;
+  }
+
+  .confirm-dialog {
+    margin: 12px;
+    padding: 18px;
+  }
+}
