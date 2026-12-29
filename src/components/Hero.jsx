@@ -99,15 +99,15 @@ export default function Hero() {
         {/* Center editorial stage */}
         <div className="ds-hero-stage-wrap">
           <div className="ds-hero-stage">
-            <div className="ds-hero-media">
+            <div className="ds-hero-media" key={`media-${current.id}`}>
               <img
                 src={current.image}
                 alt={current.title}
-                className="ds-hero-img"
+                className="ds-hero-img ds-animate-hero-img"
               />
             </div>
 
-            <div className="ds-hero-copy">
+            <div className="ds-hero-copy ds-animate-hero-copy" key={`copy-${current.id}`}>
               {isXmas && (
                 <span className="ds-xmas-pill">Christmas Offer · XMAS15</span>
               )}

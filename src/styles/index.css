@@ -6832,3 +6832,358 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   MINIMAL MICRO-ANIMATIONS & ELEGANT 3D FROSTED GLASS LAYER
+   Restrained, buttery easing (cubic-bezier 0.22, 1, 0.36, 1).
+   Respects prefers-reduced-motion.
+   ========================================================================== */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-edge: rgba(20, 20, 20, 0.08);
+  --glass-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.09),
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-theme='dark'] {
+  --glass-bg: rgba(22, 22, 26, 0.76);
+  --glass-bg-strong: rgba(24, 24, 28, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-edge: rgba(255, 255, 255, 0.08);
+  --glass-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.5),
+    0 4px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='christmas'] {
+  --glass-bg: rgba(250, 247, 242, 0.82);
+  --glass-bg-strong: rgba(250, 247, 242, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-edge: rgba(20, 83, 45, 0.12);
+}
+
+/* Keyframes */
+@keyframes dsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dsHeroImgIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes dsFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dsModalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dsDrawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes dsToastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* Smooth transitions across interactive controls */
+.btn,
+.ds-card-btn-primary,
+.ds-card-btn-secondary,
+.ds-discover-btn,
+.ds-filter-tab,
+.ds-top-link,
+.ds-wish-btn,
+.ds-hero-thumb,
+.ds-swatch-sq,
+.icon-btn,
+.side-link,
+.menu-toggle-btn,
+.page-btn,
+.pill,
+.portal-tab,
+.settings-nav-btn,
+.ds-rail-arrow {
+  transition:
+    transform 0.22s var(--ease-out),
+    background-color 0.22s var(--ease-out),
+    color 0.22s var(--ease-out),
+    border-color 0.22s var(--ease-out),
+    box-shadow 0.26s var(--ease-out),
+    opacity 0.22s var(--ease-out);
+}
+
+/* Tactile press feedback on every button & action */
+.btn:active:not(:disabled),
+.ds-card-btn-primary:active,
+.ds-card-btn-secondary:active,
+.ds-discover-btn:active,
+.icon-btn:active,
+.ds-wish-btn:active,
+.menu-toggle-btn:active,
+.ds-hero-thumb:active,
+.ds-swatch-sq:active,
+.ds-rail-arrow:active {
+  transform: scale(0.965);
+}
+
+/* Hero slide switch animations */
+.ds-animate-hero-img {
+  animation: dsHeroImgIn 0.45s var(--ease-out) both;
+}
+
+.ds-animate-hero-copy {
+  animation: dsFadeUp 0.42s var(--ease-out) both;
+}
+
+/* View & section subtle entrance */
+.product-page,
+.checkout-page,
+.auth-page,
+.portal-page,
+.ds-section {
+  animation: dsFadeUp 0.36s var(--ease-out) both;
+}
+
+/* Arrow nudge micro-interactions */
+.ds-discover-btn:hover .ds-discover-arrow,
+.ds-card-btn-primary:hover span:last-child {
+  transform: translateX(4px);
+}
+
+.ds-discover-arrow,
+.ds-card-btn-primary span:last-child {
+  display: inline-block;
+  transition: transform 0.24s var(--ease-out);
+}
+
+.ds-rail-arrow:hover {
+  transform: scale(1.14);
+}
+
+/* 3D Frosted Glass — Top Bar */
+.ds-topbar {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--glass-edge);
+  box-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.04),
+    inset 0 -1px 0 var(--glass-border);
+}
+
+/* 3D Frosted Glass — Left Vertical Drawer & Bag/Wishlist Drawers */
+.side-nav {
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border-right: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+
+.drawer-backdrop,
+.sidebar-backdrop,
+.overlay {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: dsFadeIn 0.22s var(--ease-out) both;
+}
+
+.drawer-panel {
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border-left: 1px solid var(--glass-border);
+  box-shadow: -18px 0 48px rgba(0, 0, 0, 0.14);
+  animation: dsDrawerIn 0.3s var(--ease-out) both;
+}
+
+.confirm-dialog,
+.modal-panel {
+  background-color: var(--glass-bg-strong);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  animation: dsModalPop 0.26s var(--ease-out) both;
+}
+
+.toast {
+  background-color: rgba(34, 34, 34, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.24);
+  animation: dsToastIn 0.28s var(--ease-out) both;
+}
+
+/* 3D Depth & Frosted Rim — Hero Image, Thumbnails, Product & Category Cards */
+.ds-hero-img {
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.14),
+    0 8px 20px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
+}
+
+.ds-hero-stage:hover .ds-hero-img {
+  transform: translateY(-4px) scale(1.012);
+  box-shadow:
+    0 38px 72px rgba(0, 0, 0, 0.16),
+    0 12px 24px rgba(0, 0, 0, 0.07);
+}
+
+.ds-hero-thumb {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.ds-hero-thumb:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ds-product-card,
+.ds-category-card {
+  transition:
+    transform 0.28s var(--ease-out),
+    border-color 0.24s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
+}
+
+.ds-product-card:hover,
+.ds-category-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.09),
+    0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.ds-product-img,
+.ds-category-img {
+  transition: transform 0.42s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.ds-product-card:hover .ds-product-img,
+.ds-category-card:hover .ds-category-img {
+  transform: scale(1.045);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.1);
+}
+
+/* Frosted glass floating controls over product images */
+.ds-wish-btn {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.ds-wish-btn:hover {
+  transform: scale(1.08);
+}
+
+.ds-product-badge {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Subtle 3D glass rim on CTA & left-edge MENU handle */
+.ds-discover-btn {
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.ds-discover-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.edge-drag-handle {
+  background-color: rgba(34, 34, 34, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.14);
+}
+
+/* Elevated KPI & Offer cards */
+.kpi-card,
+.offer-card {
+  transition:
+    transform 0.25s var(--ease-out),
+    border-color 0.22s var(--ease-out),
+    box-shadow 0.28s var(--ease-out);
+}
+
+.kpi-card:hover,
+.offer-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.06);
+}
+
+/* Respect accessibility reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
