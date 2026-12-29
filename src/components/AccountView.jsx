@@ -26,7 +26,7 @@ import {
 const TABS = [
   { id: 'overview', label: 'Overview', Icon: UserIcon },
   { id: 'orders', label: 'Orders', Icon: PackageIcon },
-  { id: 'coins', label: 'Noise Coins', Icon: CoinIcon },
+  { id: 'coins', label: 'Sound Coins', Icon: CoinIcon },
   { id: 'addresses', label: 'Addresses', Icon: MapPinIcon },
   { id: 'payments', label: 'Payments', Icon: CreditCardIcon },
   { id: 'settings', label: 'Settings', Icon: SettingsIcon },
@@ -119,7 +119,7 @@ export default function AccountView() {
             </div>
             <h1>Sign in to view your account</h1>
             <p>
-              Access your orders, Noise Coins wallet, saved addresses, payment
+              Access your orders, Sound Coins wallet, saved addresses, payment
               methods, and settings.
             </p>
             <button
@@ -266,13 +266,13 @@ export default function AccountView() {
     setProfileMsg(res.ok ? 'Profile updated.' : res.error);
   };
 
-  const handleChangePassword = (e) => {
+  const handleChangePassword = async (e) => {
     e.preventDefault();
     if (pwdForm.newPassword !== pwdForm.confirmPassword) {
       setPwdStatus({ ok: false, msg: 'New passwords do not match.' });
       return;
     }
-    const res = changePassword({
+    const res = await changePassword({
       currentPassword: pwdForm.currentPassword,
       newPassword: pwdForm.newPassword,
     });
@@ -407,7 +407,7 @@ export default function AccountView() {
         <SectionDrawer
           buttonLabel="Account Menu"
           title={currentUser.name}
-          subtitle={`${userCoins} Noise Coins`}
+          subtitle={`${userCoins} Sound Coins`}
           avatar={
             <div className="portal-avatar" style={{ width: 34, height: 34, fontSize: 12 }}>
               {initials || 'U'}
@@ -443,7 +443,7 @@ export default function AccountView() {
               >
                 <div className="kpi-label">
                   <CoinIcon size={14} />
-                  Noise Coins
+                  Sound Coins
                 </div>
                 <div className="kpi-value tabular">{userCoins}</div>
                 <div className="kpi-hint">Worth {formatINR(userCoins)} off</div>
@@ -612,7 +612,7 @@ export default function AccountView() {
           <div className="portal-card">
             <div className="portal-card-head">
               <div>
-                <h2>Noise Coins Wallet</h2>
+                <h2>Sound Coins Wallet</h2>
                 <p className="portal-card-sub">
                   Earn {Math.round(COINS_EARN_RATE * 100)}% back on orders &amp; +{COINS_REVIEW_REWARD} per review.
                   Redeem up to {Math.round(COINS_MAX_REDEEM_PERCENT * 100)}% of your next order.
@@ -1281,7 +1281,7 @@ export default function AccountView() {
 
                 <label className="toggle-row">
                   <div>
-                    <strong>Noise Coin Reminders</strong>
+                    <strong>Sound Coin Reminders</strong>
                     <span>Show reminders when you have coins ready to redeem.</span>
                   </div>
                   <input

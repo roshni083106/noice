@@ -17,6 +17,8 @@ export default function LoginView() {
     setLoginRole,
     login,
     registerUser,
+    resendConfirmationEmail,
+    sendPasswordResetEmail,
     currentUser,
     logout,
     isSupabaseConfigured,
@@ -31,7 +33,8 @@ export default function LoginView() {
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
   const [authError, setAuthError] = useState('');
-  const [resetSent, setResetSent] = useState(false);
+  const [authSuccess, setAuthSuccess] = useState('');
+  const [pendingVerifyEmail, setPendingVerifyEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const isAdmin = loginRole === 'admin';
@@ -39,7 +42,8 @@ export default function LoginView() {
   useEffect(() => {
     setErrors({});
     setAuthError('');
-    setResetSent(false);
+    setAuthSuccess('');
+    setPendingVerifyEmail('');
     if (isAdmin) {
       setMode('signin');
     }
@@ -53,14 +57,16 @@ export default function LoginView() {
     setName('');
     setErrors({});
     setAuthError('');
-    setResetSent(false);
+    setAuthSuccess('');
+    setPendingVerifyEmail('');
   };
 
   const handleModeSwitch = (nextMode) => {
     setMode(nextMode);
     setErrors({});
     setAuthError('');
-    setResetSent(false);
+    setAuthSuccess('');
+    setPendingVerifyEmail('');
   };
 
   const handleUseDemo = () => {
@@ -74,7 +80,8 @@ export default function LoginView() {
     }
     setErrors({});
     setAuthError('');
-    setResetSent(false);
+    setAuthSuccess('');
+    setPendingVerifyEmail('');
   };
 
   const validate = () => {
@@ -98,32 +105,67 @@ export default function LoginView() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setAuthError('');
-    setResetSent(false);
+    setAuthSuccess('');
+    setPendingVerifyEmail('');
     if (!validate()) return;
 
     setSubmitting(true);
     try {
       if (!isAdmin && mode === 'signup') {
         const res = await registerUser({ name, email, password });
-        if (!res.ok) setAuthError(res.error);
+        if (!res.ok) {
+          setAuthError(res.error);
+          if (res.needsVerification) setPendingVerifyEmail(res.email || email.trim());
+        }
         return;
       }
 
       const res = await login({ email, password, role: loginRole });
-      if (!res.ok) setAuthError(res.error);
+      if (!res.ok) {
+        setAuthError(res.error);
+        if (res.needsVerification) setPendingVerifyEmail(res.email || email.trim());
+      }
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleForgotPassword = () => {
+  const handleForgotPassword = async () => {
     setAuthError('');
+    setAuthSuccess('');
     if (!email.trim() || !email.includes('@')) {
       setErrors({ email: 'Enter your email above to receive a reset link.' });
       return;
     }
     setErrors({});
-    setResetSent(true);
+    setSubmitting(true);
+    try {
+      const res = await sendPasswordResetEmail(email);
+      if (res.ok) {
+        setAuthSuccess(res.msg);
+      } else {
+        setAuthError(res.error || 'Could not send reset email.');
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    const targetEmail = pendingVerifyEmail || email.trim();
+    setAuthError('');
+    setAuthSuccess('');
+    setSubmitting(true);
+    try {
+      const res = await resendConfirmationEmail(targetEmail);
+      if (res.ok) {
+        setAuthSuccess(res.msg);
+      } else {
+        setAuthError(res.error || 'Could not resend verification email.');
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -173,11 +215,9 @@ export default function LoginView() {
         <div className="auth-shell">
           <div className={`auth-aside${isAdmin ? ' auth-aside-admin' : ''}`}>
             <div className="auth-aside-top">
-              <img
-                src="./images/noise-logo.png"
-                alt="Noise"
-                className={isAdmin ? 'brand-logo-inverse' : 'brand-logo'}
-              />
+              <span className={`ds-wordmark${isAdmin ? ' ds-wordmark-inverse' : ''}`}>
+                DEEP SOUND
+              </span>
               <span className={`auth-pill${isAdmin ? ' auth-pill-admin' : ''}`}>
                 {isAdmin ? 'Admin Portal' : 'Member Access'}
               </span>
@@ -234,7 +274,7 @@ export default function LoginView() {
               <div className="auth-aside-media">
                 <img
                   src="./images/editorial-audio.jpg"
-                  alt="Noise audio collection"
+                  alt="Deep Sound audio collection"
                 />
               </div>
             )}
@@ -286,7 +326,7 @@ export default function LoginView() {
               </h2>
               <p>
                 {isAdmin
-                  ? 'Use your Noise admin credentials to open the management console.'
+                  ? 'Use your Deep Sound admin credentials to open the management console.'
                   : mode === 'signup'
                   ? 'Register to track your orders and save favorites.'
                   : 'Enter your email and password to access your account.'}
@@ -315,14 +355,24 @@ export default function LoginView() {
             <form className="auth-form" onSubmit={handleSubmit} noValidate>
               {authError && (
                 <div className="auth-alert auth-alert-error" role="alert">
-                  {authError}
+                  <div>{authError}</div>
+                  {pendingVerifyEmail && (
+                    <button
+                      type="button"
+                      className="auth-link-btn"
+                      style={{ marginTop: 8 }}
+                      disabled={submitting}
+                      onClick={handleResendVerification}
+                    >
+                      Resend Verification Email
+                    </button>
+                  )}
                 </div>
               )}
 
-              {resetSent && (
+              {authSuccess && (
                 <div className="auth-alert auth-alert-success" role="status">
-                  Demo mode: password reset instructions prepared for{' '}
-                  <strong>{email}</strong>.
+                  {authSuccess}
                 </div>
               )}
 

@@ -29,14 +29,10 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <img
-              src="./images/noise-logo.png"
-              alt="Noise"
-              className="brand-logo-inverse"
-            />
+            <span className="ds-wordmark ds-wordmark-inverse">DEEP SOUND</span>
             <p className="footer-about">
-              Clean, dependable personal electronics built for everyday sound
-              and wellness tracking across India.
+              Audiophile-grade sound, precision wearables, and clean minimalist
+              hardware engineered for everyday listening across India.
             </p>
           </div>
 
@@ -132,7 +128,7 @@ export default function Footer() {
             </p>
             {subscribed ? (
               <p className="newsletter-ok">
-                Thank you for subscribing to Noise updates.
+                Thank you for subscribing to Deep Sound updates.
               </p>
             ) : (
               <form className="newsletter-form" onSubmit={handleSubmit}>
@@ -154,7 +150,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 Noise Electronics. Demo storefront built with React JS.</span>
+          <span>© 2026 Deep Sound. All rights reserved.</span>
           <span>Prices inclusive of applicable GST · INR (₹)</span>
         </div>
       </div>

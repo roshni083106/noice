@@ -76,11 +76,11 @@ export default function WalletOffersView() {
         {/* Wallet Hero */}
         <div className="wallet-hero">
           <div className="wallet-hero-main">
-            <span className="auth-pill auth-pill-admin">Noise Wallet &amp; Offers</span>
+            <span className="auth-pill auth-pill-admin">Deep Sound Wallet &amp; Offers</span>
             <h1 className="wallet-title">
               {currentUser
-                ? `${userCoins.toLocaleString('en-IN')} Noise Coins`
-                : 'Earn & Save with Noise Coins'}
+                ? `${userCoins.toLocaleString('en-IN')} Sound Coins`
+                : 'Earn & Save with Sound Coins'}
             </h1>
             <p className="wallet-sub">
               {currentUser
@@ -133,7 +133,7 @@ export default function WalletOffersView() {
           <div className="wallet-rules-card">
             <div className="wallet-rules-head">
               <CoinIcon size={17} />
-              How Noise Coins Work
+              How Sound Coins Work
             </div>
             <ul className="wallet-rules-list">
               <li>

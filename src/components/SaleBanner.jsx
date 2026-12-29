@@ -38,7 +38,7 @@ export default function SaleBanner() {
         <div className="sale-banner-media">
           <img
             src="./images/editorial-audio.jpg"
-            alt="Noise Two Studio Wireless headphones beside Sound Cylinder 20W Bluetooth speaker"
+            alt="Deep Sound Two Studio Wireless headphones beside Sound Cylinder 20W Bluetooth speaker"
             className="sale-banner-img"
             loading="lazy"
           />

@@ -161,13 +161,42 @@ export async function dbSignIn(email, password) {
 
 export async function dbSignUp(name, email, password) {
   if (!ready()) return { ok: false, error: 'Supabase not configured' };
+  const redirectTo =
+    typeof window !== 'undefined' ? window.location.origin : undefined;
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { name } },
+    options: {
+      data: { name },
+      emailRedirectTo: redirectTo,
+    },
   });
   if (error) return { ok: false, error: error.message };
   return { ok: true, user: data.user, session: data.session };
+}
+
+export async function dbResendConfirmation(email) {
+  if (!ready()) return { ok: false, error: 'Supabase not configured' };
+  const redirectTo =
+    typeof window !== 'undefined' ? window.location.origin : undefined;
+  const { error } = await supabase.auth.resend({
+    type: 'signup',
+    email,
+    options: { emailRedirectTo: redirectTo },
+  });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
+}
+
+export async function dbResetPassword(email) {
+  if (!ready()) return { ok: false, error: 'Supabase not configured' };
+  const redirectTo =
+    typeof window !== 'undefined' ? window.location.origin : undefined;
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo,
+  });
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
 }
 
 export async function dbSignOut() {

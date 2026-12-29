@@ -65,6 +65,7 @@ export default function Header() {
     openAccount,
     openOffers,
     openSettings,
+    openProduct,
     logout,
     showToast,
   } = useStore();
@@ -220,15 +221,11 @@ export default function Header() {
         <div className="side-nav-brand">
           <button
             type="button"
-            className="brand-btn"
+            className="ds-wordmark"
             onClick={handleGoHome}
-            aria-label="Noise Home"
+            aria-label="Deep Sound Home"
           >
-            <img
-              src="./images/noise-logo.png"
-              alt="Noise"
-              className="brand-logo"
-            />
+            DEEP SOUND
           </button>
           <button
             type="button"
@@ -241,6 +238,18 @@ export default function Header() {
         </div>
 
         <div className="side-nav-scroll">
+          <div className="topbar-search" style={{ maxWidth: 'none' }}>
+            <SearchIcon size={15} />
+            <input
+              ref={inputRef}
+              type="search"
+              placeholder="Search products..."
+              value={searchQuery}
+              onChange={handleSearchChange}
+              aria-label="Search products"
+            />
+          </div>
+
           <div className="side-nav-group">
             <div className="side-nav-label">Menu</div>
             <button
@@ -437,89 +446,82 @@ export default function Header() {
         </div>
       </aside>
 
-      {/* Full-width Slim Top Utility Bar */}
-      <header className="topbar">
+      {/* Full-width Minimalist Audiophile Top Bar (matches reference) */}
+      <header className="topbar ds-topbar">
         <div className="topbar-inner">
           <div className="topbar-left">
             <button
               type="button"
-              className="menu-toggle-btn"
+              className="ds-grid-trigger"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((v) => !v)}
+              title="Open Menu (or drag from left edge)"
             >
-              {menuOpen ? <CloseIcon size={17} /> : <MenuIcon size={17} />}
-              <span>Menu</span>
+              {menuOpen ? <CloseIcon size={18} /> : <GridIcon size={18} />}
             </button>
 
             <button
               type="button"
-              className="brand-btn"
+              className="ds-wordmark"
               onClick={handleGoHome}
-              aria-label="Noise Home"
+              aria-label="Deep Sound Home"
             >
-              <img
-                src="./images/noise-logo.png"
-                alt="Noise"
-                className="brand-logo"
-              />
+              DEEP SOUND
             </button>
           </div>
 
-          <div className="topbar-search">
-            <SearchIcon size={16} />
-            <input
-              ref={inputRef}
-              type="search"
-              placeholder="Search smart watches, earbuds, headphones, speakers, trackers..."
-              value={searchQuery}
-              onChange={handleSearchChange}
-              aria-label="Search products"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                className="btn-ghost"
-                style={{ height: 28, padding: '0 8px', fontSize: 12 }}
-                onClick={() => setSearchQuery('')}
-              >
-                Clear
-              </button>
-            )}
-          </div>
+          <nav className="ds-top-links" aria-label="Primary quick links">
+            <button
+              type="button"
+              className="ds-top-link"
+              onClick={() => {
+                setView('store');
+                requestAnimationFrame(() => {
+                  const el = document.getElementById('feature');
+                  if (el) el.scrollIntoView({ behavior: 'smooth' });
+                });
+              }}
+            >
+              Feature
+            </button>
+            <button
+              type="button"
+              className="ds-top-link"
+              onClick={() => handleNavClick('all', false)}
+            >
+              Sound
+            </button>
+            <button
+              type="button"
+              className="ds-top-link"
+              onClick={openOffers}
+            >
+              Offers
+            </button>
+            <button
+              type="button"
+              className="ds-top-link"
+              onClick={() => {
+                const first = products[0];
+                if (first) openProduct(first.id);
+              }}
+            >
+              Review
+            </button>
+          </nav>
 
           <div className="topbar-actions">
-            <button
-              type="button"
-              className="topbar-coin-btn tabular"
-              onClick={openOffers}
-              title="Noise Coins Wallet & Christmas Offers"
-            >
-              <CoinIcon size={15} />
-              <span>{currentUser ? `${userCoins} Coins` : 'XMAS15'}</span>
-            </button>
-
             <button
               type="button"
               className="icon-btn"
               aria-label={`Wishlist (${wishlist.length} saved)`}
               onClick={() => setWishlistOpen(true)}
+              title="Wishlist"
             >
-              <HeartIcon />
+              <HeartIcon size={18} />
               {wishlist.length > 0 && (
                 <span className="badge-count tabular">{wishlist.length}</span>
-              )}
-            </button>
-
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label={`Shopping bag (${bagCount} items)`}
-              onClick={() => setBagOpen(true)}
-            >
-              <BagIcon />
-              {bagCount > 0 && (
-                <span className="badge-count tabular">{bagCount}</span>
               )}
             </button>
 
@@ -535,8 +537,9 @@ export default function Header() {
               }`}
               aria-label={currentUser ? `Account (${currentUser.name})` : 'Sign in'}
               onClick={() => openAccount('overview')}
+              title={currentUser ? currentUser.name : 'Sign in'}
             >
-              <UserIcon />
+              <UserIcon size={18} />
               {currentUser && (
                 <span
                   className={`account-dot${
@@ -544,6 +547,17 @@ export default function Header() {
                   }`}
                 />
               )}
+            </button>
+
+            <button
+              type="button"
+              className="icon-btn ds-bag-btn"
+              aria-label={`Shopping bag (${bagCount} items)`}
+              onClick={() => setBagOpen(true)}
+              title="Shopping Bag"
+            >
+              <BagIcon size={19} />
+              <span className="ds-bag-badge tabular">{bagCount}</span>
             </button>
           </div>
         </div>

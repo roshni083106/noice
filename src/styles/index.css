@@ -5655,3 +5655,518 @@ a {
     display: none;
   }
 }
+
+/* ==========================================================================
+   DEEP SOUND — Audiophile Editorial Theme (Matches Reference Aesthetic)
+   Pure white canvas · Cool grey stage (#EAEAEA) · Charcoal CTA · Amber accent
+   Zero gradients · Bold condensed display typography (Oswald / Barlow Condensed)
+   ========================================================================== */
+:root {
+  --bg: #ffffff;
+  --surface: #eaeaea;
+  --surface-alt: #f5f5f5;
+  --surface-hero: #eaeaea;
+  --border: #e3e3e3;
+  --border-strong: #cfcfcf;
+  --ink: #222222;
+  --ink-secondary: #686868;
+  --ink-muted: #929292;
+  --ink-inverse: #ffffff;
+  --accent: #e89a3c;
+  --accent-dark: #cf8022;
+  --cta-charcoal: #4a4a4a;
+  --font-display: 'Oswald', 'Barlow Condensed', 'Inter', sans-serif;
+  --topbar-h: 68px;
+}
+
+.app-main {
+  padding-top: var(--topbar-h);
+}
+
+/* Minimalist Top Bar */
+.ds-topbar {
+  background-color: var(--bg);
+  border-bottom: 1px solid transparent;
+  height: var(--topbar-h);
+}
+
+.ds-topbar .topbar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+.ds-grid-trigger {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  border-radius: 3px;
+  transition: background-color 0.14s ease;
+}
+
+.ds-grid-trigger:hover {
+  background-color: var(--surface-alt);
+}
+
+.ds-wordmark {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ds-wordmark-inverse {
+  color: #ffffff;
+  display: inline-block;
+}
+
+.ds-top-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-left: auto;
+  margin-right: 22px;
+}
+
+.ds-top-link {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  padding: 4px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.ds-top-link:hover {
+  border-bottom-color: var(--accent);
+}
+
+.ds-bag-btn {
+  position: relative;
+}
+
+.ds-bag-badge {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Signature Editorial Hero Showcase */
+.ds-hero {
+  position: relative;
+  background-color: var(--bg);
+  padding: 28px 0 44px;
+  overflow: hidden;
+}
+
+.ds-hero-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 48px;
+  gap: 20px;
+  align-items: center;
+}
+
+.ds-hero-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.ds-hero-rail-left {
+  align-self: start;
+  margin-top: 64px;
+  gap: 22px;
+}
+
+.ds-rail-arrow {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--ink-muted);
+  transition: color 0.14s ease;
+}
+
+.ds-rail-arrow:hover {
+  color: var(--ink);
+}
+
+.ds-hero-stage-wrap {
+  position: relative;
+}
+
+.ds-hero-stage {
+  position: relative;
+  background-color: var(--surface-hero);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  min-height: 410px;
+  padding: 36px 56px 52px 24px;
+}
+
+.ds-hero-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-right: 28px;
+}
+
+.ds-hero-img {
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.12);
+}
+
+.ds-hero-copy {
+  max-width: 380px;
+  padding: 12px 0 36px;
+}
+
+.ds-xmas-pill {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 3px 9px;
+  background-color: #991b1b;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ds-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(46px, 5.2vw, 68px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: #4b4b4b;
+}
+
+.ds-hero-subtitle {
+  margin: 10px 0 18px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9b9b9b;
+}
+
+.ds-hero-desc {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.ds-hero-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ds-star-on {
+  color: var(--accent);
+  display: inline-flex;
+}
+
+.ds-star-off {
+  color: #d0d0d0;
+  display: inline-flex;
+}
+
+.ds-rating-num {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Signature overlapping Discover More button */
+.ds-discover-btn {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 248px;
+  height: 54px;
+  padding: 0 28px;
+  background-color: var(--cta-charcoal);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease;
+}
+
+.ds-discover-btn:hover {
+  background-color: var(--ink);
+}
+
+.ds-discover-arrow {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* Bottom-right 3 square thumbnails with amber active bar */
+.ds-hero-thumbs {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.ds-hero-thumb {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  padding: 4px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.ds-hero-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-hero-thumb::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 3px;
+  background-color: transparent;
+}
+
+.ds-hero-thumb.active {
+  border-color: var(--ink-muted);
+  border-bottom: 3px solid var(--accent);
+}
+
+/* Right outer counter & social rail */
+.ds-hero-rail-right {
+  justify-content: space-between;
+  height: 100%;
+  padding: 28px 0 88px;
+}
+
+.ds-slide-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+}
+
+.ds-counter-active {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ds-counter-line {
+  width: 18px;
+  height: 1.5px;
+  background-color: var(--border-strong);
+}
+
+.ds-counter-total {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.ds-social-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ds-social-rail a:hover {
+  color: var(--accent);
+}
+
+/* Refine section headings & primary buttons to match Deep Sound editorial */
+.section-title,
+.checkout-heading,
+.portal-title,
+.settings-page-head h1,
+.pdp-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.star-on,
+.product-rating svg {
+  color: var(--accent);
+}
+
+.btn-primary {
+  background-color: var(--cta-charcoal);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--ink);
+}
+
+/* Dark Mode compatibility for Deep Sound hero */
+[data-theme='dark'] .ds-hero {
+  background-color: var(--bg);
+}
+
+[data-theme='dark'] .ds-hero-stage {
+  background-color: #1c1c20;
+}
+
+[data-theme='dark'] .ds-hero-title {
+  color: #f4f4f5;
+}
+
+[data-theme='dark'] .ds-hero-subtitle {
+  color: #a1a1aa;
+}
+
+[data-theme='dark'] .ds-discover-btn {
+  background-color: #e89a3c;
+  color: #111113;
+}
+
+[data-theme='dark'] .ds-discover-btn:hover {
+  background-color: #f5aa4d;
+}
+
+[data-theme='dark'] .ds-wordmark {
+  color: #f4f4f5;
+}
+
+/* Christmas Mode compatibility for Deep Sound hero */
+[data-theme='christmas'] .ds-hero {
+  background-color: #faf7f2;
+}
+
+[data-theme='christmas'] .ds-hero-stage {
+  background-color: #14532d;
+  color: #faf7f2;
+}
+
+[data-theme='christmas'] .ds-hero-title,
+[data-theme='christmas'] .ds-hero-desc {
+  color: #faf7f2;
+}
+
+[data-theme='christmas'] .ds-hero-subtitle {
+  color: #cfe0d5;
+}
+
+[data-theme='christmas'] .ds-discover-btn {
+  background-color: #991b1b;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .ds-hero-shell {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+
+  .ds-hero-rail {
+    display: none;
+  }
+
+  .ds-hero-stage {
+    grid-template-columns: 1fr;
+    padding: 28px 24px 72px;
+    gap: 24px;
+  }
+
+  .ds-hero-media {
+    padding-right: 0;
+  }
+
+  .ds-hero-img {
+    max-width: 320px;
+  }
+
+  .ds-top-links {
+    display: none;
+  }
+
+  .ds-topbar .topbar-inner {
+    padding: 0 18px;
+  }
+}
+
+@media (max-width: 620px) {
+  .ds-discover-btn {
+    left: 0;
+    right: 0;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .ds-hero-thumbs {
+    justify-content: center;
+  }
+
+  .ds-hero-thumb {
+    width: 66px;
+    height: 66px;
+  }
+}

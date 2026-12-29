@@ -173,7 +173,7 @@ export default function CheckoutView() {
                   {lastOrder.coinsEarned > 0 && (
                     <span>
                       <CoinIcon size={14} /> Earned{' '}
-                      <strong>+{lastOrder.coinsEarned} Noise Coins</strong> for
+                      <strong>+{lastOrder.coinsEarned} Sound Coins</strong> for
                       your next order
                     </span>
                   )}
@@ -725,7 +725,7 @@ export default function CheckoutView() {
                 <div className="coins-toggle-left">
                   <CoinIcon size={16} />
                   <div>
-                    <strong>Redeem {maxRedeemableCoins} Noise Coins</strong>
+                    <strong>Redeem {maxRedeemableCoins} Sound Coins</strong>
                     <span>
                       Save {formatINR(maxRedeemableCoins)} (Balance: {userCoins})
                     </span>
@@ -751,7 +751,7 @@ export default function CheckoutView() {
             )}
             {coinsDiscount > 0 && (
               <div className="summary-row discount tabular">
-                <span>Noise Coins ({coinsRedeemed})</span>
+                <span>Sound Coins ({coinsRedeemed})</span>
                 <span>−{formatINR(coinsDiscount)}</span>
               </div>
             )}
@@ -766,7 +766,7 @@ export default function CheckoutView() {
             {coinsToEarn > 0 && (
               <div className="bag-coin-earn tabular" style={{ marginBottom: 14 }}>
                 <CoinIcon size={13} />
-                Earn <strong>+{coinsToEarn} Noise Coins</strong> for your next order
+                Earn <strong>+{coinsToEarn} Sound Coins</strong> for your next order
               </div>
             )}
 

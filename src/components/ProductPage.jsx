@@ -289,7 +289,7 @@ export default function ProductPage() {
               <div className="pdp-coin-strip">
                 <CoinIcon size={15} />
                 <span>
-                  Earn <strong>+{coinsEarnedPreview} Noise Coins</strong> (
+                  Earn <strong>+{coinsEarnedPreview} Sound Coins</strong> (
                   {formatINR(coinsEarnedPreview)} off your next order)
                 </span>
               </div>
@@ -394,7 +394,7 @@ export default function ProductPage() {
                 <ShieldIcon size={17} />
                 <div>
                   <strong>1-Year Warranty</strong>
-                  <span>Official Noise coverage</span>
+                  <span>Official Deep Sound coverage</span>
                 </div>
               </div>
             </div>
@@ -458,7 +458,7 @@ export default function ProductPage() {
             </div>
             <div className="pdp-coin-badge">
               <CoinIcon size={14} />
-              Earn +{COINS_REVIEW_REWARD} Noise Coins when signed in
+              Earn +{COINS_REVIEW_REWARD} Sound Coins when signed in
             </div>
           </div>
 

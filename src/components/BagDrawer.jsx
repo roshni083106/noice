@@ -234,7 +234,7 @@ export default function BagDrawer() {
                 <div className="coins-toggle-left">
                   <CoinIcon size={16} />
                   <div>
-                    <strong>Redeem {maxRedeemableCoins} Noise Coins</strong>
+                    <strong>Redeem {maxRedeemableCoins} Sound Coins</strong>
                     <span>
                       Save {formatINR(maxRedeemableCoins)} (Balance: {userCoins})
                     </span>
@@ -260,7 +260,7 @@ export default function BagDrawer() {
             )}
             {coinsDiscount > 0 && (
               <div className="summary-row discount tabular">
-                <span>Noise Coins ({coinsRedeemed})</span>
+                <span>Sound Coins ({coinsRedeemed})</span>
                 <span>−{formatINR(coinsDiscount)}</span>
               </div>
             )}
@@ -275,7 +275,7 @@ export default function BagDrawer() {
             {coinsToEarn > 0 && (
               <div className="bag-coin-earn tabular">
                 <CoinIcon size={13} />
-                Earn <strong>+{coinsToEarn} Noise Coins</strong> on this order
+                Earn <strong>+{coinsToEarn} Sound Coins</strong> on this order
               </div>
             )}
 

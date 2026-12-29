@@ -1275,7 +1275,7 @@ export default function AdminView() {
                         <th>Name</th>
                         <th>Email</th>
                         <th>Role</th>
-                        <th>Noise Coins</th>
+                        <th>Sound Coins</th>
                         <th>Joined</th>
                       </tr>
                     </thead>

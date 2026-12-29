@@ -18,6 +18,8 @@ import {
   fetchAdminBundle,
   dbSignIn,
   dbSignUp,
+  dbResendConfirmation,
+  dbResetPassword,
   dbSignOut,
   dbUpdateProfile,
   dbUpdateSettings,
@@ -150,7 +152,7 @@ const DEFAULT_SETTINGS_MAP = {
     cookieFunctional: true,
     cookieAnalytics: true,
     cookieMarketing: false,
-    theme: 'christmas',
+    theme: 'light',
     language: 'en-IN',
     currency: 'INR',
   },
@@ -201,7 +203,7 @@ function makeDefaultSettings() {
     cookieFunctional: true,
     cookieAnalytics: false,
     cookieMarketing: false,
-    theme: 'christmas',
+    theme: 'light',
     language: 'en-IN',
     currency: 'INR',
   };
@@ -313,7 +315,7 @@ export function StoreProvider({ children }) {
       : {}
   );
   const [settingsSection, setSettingsSection] = useState('profile');
-  const [siteTheme, setSiteThemeState] = useState(() => saved?.siteTheme || 'christmas');
+  const [siteTheme, setSiteThemeState] = useState(() => saved?.siteTheme || 'light');
   const [useCoins, setUseCoins] = useState(false);
   const [supabaseStatus, setSupabaseStatus] = useState(
     isSupabaseConfigured ? 'connecting' : 'offline'
@@ -472,9 +474,15 @@ export function StoreProvider({ children }) {
         if (event === 'SIGNED_OUT') {
           setSupabaseAuthActive(false);
           setCurrentUser(null);
+        } else if (event === 'PASSWORD_RECOVERY' && session?.user) {
+          setSupabaseAuthActive(true);
+          await hydrateAuthenticatedUser(session.user.id, session.user);
+          setSettingsSection('privacy-security');
+          setView('settings');
+          showToast('Reset your password below');
         } else if (event === 'SIGNED_IN' && session?.user) {
           setSupabaseAuthActive(true);
-          await hydrateAuthenticatedUser(session.user.id);
+          await hydrateAuthenticatedUser(session.user.id, session.user);
         }
       }
     );
@@ -678,7 +686,7 @@ export function StoreProvider({ children }) {
   // Sync light/dark/christmas theme attribute immediately to the document root
   useEffect(() => {
     const activeTheme = currentUser ? userSettings.theme || siteTheme : siteTheme;
-    document.documentElement.setAttribute('data-theme', activeTheme || 'christmas');
+    document.documentElement.setAttribute('data-theme', activeTheme || 'light');
   }, [currentUser, userSettings.theme, siteTheme]);
 
   const baseShipping =
@@ -907,7 +915,16 @@ export function StoreProvider({ children }) {
     if (isSupabaseConfigured) {
       const authRes = await dbSignIn(normalizedEmail, password);
       if (!authRes.ok || !authRes.user) {
-        return { ok: false, error: authRes.error || 'Invalid email or password.' };
+        const msg = authRes.error || 'Invalid email or password.';
+        const unconfirmed = /email not confirmed/i.test(msg);
+        return {
+          ok: false,
+          needsVerification: unconfirmed,
+          email: unconfirmed ? normalizedEmail : undefined,
+          error: unconfirmed
+            ? 'Email not confirmed yet. Check your inbox/spam, click "Resend Verification Email" below, or disable "Confirm email" in Supabase → Authentication → Providers → Email.'
+            : msg,
+        };
       }
       const hydrateRes = await hydrateAuthenticatedUser(authRes.user.id, authRes.user);
       if (!hydrateRes.ok || !hydrateRes.profile) {
@@ -1011,10 +1028,13 @@ export function StoreProvider({ children }) {
         return { ok: false, error: authRes.error || 'Could not create account.' };
       }
       if (!authRes.session) {
-        showToast('Check your email to confirm your account before signing in');
+        showToast('Verification email requested — check inbox or spam');
         return {
           ok: false,
-          error: 'Account created! Please check your email inbox to verify before signing in.',
+          needsVerification: true,
+          email: normalizedEmail,
+          error:
+            'Account created! Check your inbox (and spam folder) for the verification link. If no email arrives, click "Resend Verification Email" below or disable "Confirm email" in Supabase → Authentication → Providers → Email.',
         };
       }
       const hydrateRes = await hydrateAuthenticatedUser(authRes.user.id, authRes.user);
@@ -1583,26 +1603,66 @@ export function StoreProvider({ children }) {
     return ticket;
   };
 
-  const changePassword = ({ currentPassword, newPassword }) => {
+  const resendConfirmationEmail = async (email) => {
+    const clean = (email || '').trim().toLowerCase();
+    if (!clean || !clean.includes('@')) {
+      return { ok: false, error: 'Enter a valid email address first.' };
+    }
+    if (!isSupabaseConfigured) {
+      return { ok: true, msg: 'Demo mode: no verification email required.' };
+    }
+    const res = await dbResendConfirmation(clean);
+    if (!res.ok) return res;
+    showToast(`Verification email resent to ${clean}`);
+    return {
+      ok: true,
+      msg: `Verification email resent to ${clean}. Check your inbox and spam folder.`,
+    };
+  };
+
+  const sendPasswordResetEmail = async (email) => {
+    const clean = (email || '').trim().toLowerCase();
+    if (!clean || !clean.includes('@')) {
+      return { ok: false, error: 'Enter a valid email address first.' };
+    }
+    if (!isSupabaseConfigured) {
+      return {
+        ok: true,
+        msg: `Demo mode: password reset instructions prepared for ${clean}.`,
+      };
+    }
+    const res = await dbResetPassword(clean);
+    if (!res.ok) return res;
+    showToast(`Password reset link sent to ${clean}`);
+    return {
+      ok: true,
+      msg: `Password reset link sent to ${clean}. Check your inbox (and spam folder).`,
+    };
+  };
+
+  const changePassword = async ({ currentPassword, newPassword }) => {
     if (!currentUser) return { ok: false, error: 'Not signed in.' };
     if (newPassword.length < 6) {
       return { ok: false, error: 'New password must be at least 6 characters.' };
     }
     if (isSupabaseConfigured) {
-      dbChangePassword(newPassword).then((res) => {
-        if (!res.ok) console.warn('Supabase password change error:', res.error);
-      });
-    } else {
-      const rec = users.find((u) => u.id === currentUser.id);
-      if (!rec || rec.password !== currentPassword) {
-        return { ok: false, error: 'Current password is incorrect.' };
+      const res = await dbChangePassword(newPassword);
+      if (!res.ok) {
+        showToast(res.error);
+        return res;
       }
-      setUsers((prev) =>
-        prev.map((u) =>
-          u.id === currentUser.id ? { ...u, password: newPassword } : u
-        )
-      );
+      showToast('Password updated in Supabase Auth');
+      return { ok: true };
     }
+    const rec = users.find((u) => u.id === currentUser.id);
+    if (!rec || rec.password !== currentPassword) {
+      return { ok: false, error: 'Current password is incorrect.' };
+    }
+    setUsers((prev) =>
+      prev.map((u) =>
+        u.id === currentUser.id ? { ...u, password: newPassword } : u
+      )
+    );
     showToast('Password updated successfully');
     return { ok: true };
   };
@@ -1667,6 +1727,8 @@ export function StoreProvider({ children }) {
     openSettings,
     login,
     registerUser,
+    resendConfirmationEmail,
+    sendPasswordResetEmail,
     logout,
     logoutAllDevices,
     deleteAccount,

@@ -74,8 +74,8 @@ const PRICE_RANGES = [
 
 const FAQS = [
   {
-    q: 'How do Noise Coins work?',
-    a: 'Earn 5 Noise Coins per ₹100 spent on completed orders, +50 coins on signup, and +25 coins per review. Each coin equals ₹1 off your next order (redeemable up to 25% of your payable subtotal).',
+    q: 'How do Sound Coins work?',
+    a: 'Earn 5 Sound Coins per ₹100 spent on completed orders, +50 coins on signup, and +25 coins per review. Each coin equals ₹1 off your next order (redeemable up to 25% of your payable subtotal).',
   },
   {
     q: 'How long does standard and express delivery take?',
@@ -83,11 +83,11 @@ const FAQS = [
   },
   {
     q: 'How do I return or replace a product?',
-    a: 'Noise offers a 7-day doorstep replacement policy for manufacturing defects or damaged deliveries. Open a support ticket below with your order ID to initiate pickup.',
+    a: 'Deep Sound offers a 7-day doorstep replacement policy for manufacturing defects or damaged deliveries. Open a support ticket below with your order ID to initiate pickup.',
   },
   {
-    q: 'What warranty is included with Noise electronics?',
-    a: 'Every Noise Smart Watch, Earbud, Headphone, Speaker, and Fitness Tracker includes a 1-Year Manufacturer Warranty from the date of delivery.',
+    q: 'What warranty is included with Deep Sound hardware?',
+    a: 'Every Deep Sound Smart Watch, Earbud, Headphone, Speaker, and Fitness Tracker includes a 1-Year Manufacturer Warranty from the date of delivery.',
   },
   {
     q: 'Where are my account settings and saved details stored?',
@@ -98,15 +98,15 @@ const FAQS = [
 const POLICIES = {
   returns: {
     title: 'Return & Refund Policy',
-    body: 'Unused items in original packaging are eligible for replacement or refund within 7 days of delivery. Defective products are replaced free of cost after a quick inspection. Refunds are processed to the original payment method within 5–7 business days. Noise Coins redeemed on a cancelled order are credited back to your wallet.',
+    body: 'Unused items in original packaging are eligible for replacement or refund within 7 days of delivery. Defective products are replaced free of cost after a quick inspection. Refunds are processed to the original payment method within 5–7 business days. Sound Coins redeemed on a cancelled order are credited back to your wallet.',
   },
   privacy: {
     title: 'Privacy Policy',
-    body: 'Noise collects only the profile, shipping, and preference information required to personalize your shopping experience and process orders. You may export a JSON copy of your account data, adjust cookie preferences, or permanently delete your account at any time inside Privacy & Security.',
+    body: 'Deep Sound collects only the profile, shipping, and preference information required to personalize your shopping experience and process orders. You may export a JSON copy of your account data, adjust cookie preferences, or permanently delete your account at any time inside Privacy & Security.',
   },
   terms: {
     title: 'Terms & Conditions',
-    body: 'All product prices are listed inclusive of applicable GST. Promo codes cannot be combined unless specified. Demo orders placed on this storefront simulate checkout and do not charge real payment instruments. Warranty coverage applies exclusively to authorized Noise purchases.',
+    body: 'All product prices are listed inclusive of applicable GST. Promo codes cannot be combined unless specified. Demo orders placed on this storefront simulate checkout and do not charge real payment instruments. Warranty coverage applies exclusively to authorized Deep Sound purchases.',
   },
 };
 
@@ -522,7 +522,7 @@ export default function SettingsView() {
   const handleDownloadData = () => {
     const payload = {
       exportedAt: new Date().toISOString(),
-      store: 'Noise Storefront (Demo)',
+      store: 'Deep Sound (Demo)',
       profile: {
         id: currentUser.id,
         name: currentUser.name,
@@ -568,10 +568,10 @@ export default function SettingsView() {
     setSupportForm({ category: 'Order Issue', subject: '', message: '' });
   };
 
-  const handleConfirmAction = () => {
+  const handleConfirmAction = async () => {
     if (!confirmModal) return;
     if (confirmModal.type === 'password') {
-      const res = changePassword({
+      const res = await changePassword({
         currentPassword: pwdForm.currentPassword,
         newPassword: pwdForm.newPassword,
       });
@@ -1301,7 +1301,7 @@ export default function SettingsView() {
                     <div>
                       <strong>Download Account Information</strong>
                       <span className="table-sub">
-                        Export profile, orders, Noise Coins, addresses, and reviews as JSON.
+                        Export profile, orders, Sound Coins, addresses, and reviews as JSON.
                       </span>
                     </div>
                     <button type="button" className="btn btn-secondary btn-sm" onClick={handleDownloadData}>
@@ -1411,7 +1411,7 @@ export default function SettingsView() {
                   </div>
                   {userReviews.length === 0 ? (
                     <p className="table-sub">
-                      You have not posted any reviews yet. Write a review on any product page to earn +25 Noise Coins.
+                      You have not posted any reviews yet. Write a review on any product page to earn +25 Sound Coins.
                     </p>
                   ) : (
                     <div className="session-list">
@@ -1481,7 +1481,7 @@ export default function SettingsView() {
                     <div>
                       <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         <CoinIcon size={18} />
-                        Noise Coins Wallet
+                        Sound Coins Wallet
                       </h2>
                       <p className="portal-card-sub">
                         Earn {Math.round(COINS_EARN_RATE * 100)}% back on orders &amp; +{COINS_REVIEW_REWARD} per review. Redeem up to {Math.round(COINS_MAX_REDEEM_PERCENT * 100)}% of your next order.
@@ -1715,7 +1715,7 @@ export default function SettingsView() {
                     {[
                       ['orderUpdates', 'Order Updates', 'Status updates when orders are confirmed or processed.'],
                       ['deliveryNotifications', 'Delivery Notifications', 'Dispatch tracking and out-for-delivery alerts.'],
-                      ['offerAlerts', 'Promotional Offers', 'Coupon drops and Noise Coin bonus campaigns.'],
+                      ['offerAlerts', 'Promotional Offers', 'Coupon drops and Sound Coin bonus campaigns.'],
                       ['newArrivals', 'New Arrivals', 'Launches for wearables and personal audio.'],
                       ['saleNotifications', 'Discount & Sale Notifications', 'Flash sales and seasonal markdown alerts.'],
                       ['emailNotifications', 'Email Notifications', 'Send enabled alerts and invoices via email.'],
