@@ -2,46 +2,47 @@ import React from 'react';
 import { useStore } from '../context/StoreContext.jsx';
 
 export default function SaleBanner() {
-  const { jumpToCatalog, openProduct } = useStore();
+  const { jumpToCatalog, openOffers } = useStore();
 
   return (
-    <section className="sale-banner" aria-label="Audio sale highlight">
-      <div className="container sale-banner-grid">
-        <div className="sale-banner-copy">
-          <span className="sale-tag">Year-End Sale</span>
-          <h2 className="sale-banner-title">
-            Studio headphones and 360° speakers, up to 45% off.
-          </h2>
-          <p className="sale-banner-text">
-            Upgrade your desk and travel setup with matte-finished wireless
-            acoustics. Apply code <strong>NOISE10</strong> at checkout for an
-            additional 10% savings.
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+    <section className="ds-section" aria-label="Seasonal sale spotlight">
+      <div className="container">
+        <div className="ds-editorial-banner">
+          <div className="ds-banner-media">
+            <img
+              src="./images/editorial-audio.jpg"
+              alt="Deep Sound audio collection"
+              loading="lazy"
+            />
+          </div>
+
+          <div className="ds-banner-copy">
+            <span className="ds-section-eyebrow">LIMITED ARCHIVE · XMAS15</span>
+            <h2 className="ds-banner-title">Signature Sale</h2>
+            <div className="ds-banner-sub">UP TO 55% OFF SELECT HARDWARE</div>
+            <p className="ds-banner-desc">
+              Save on flagship headphones, ANC earbuds, portable speakers, and
+              everyday wearables. Redeem Sound Coins or apply code{' '}
+              <strong>XMAS15</strong> for an additional 15% off orders above
+              ₹1,500.
+            </p>
             <button
               type="button"
-              className="btn btn-primary"
-              onClick={() => jumpToCatalog('headphones', false)}
+              className="ds-text-link"
+              onClick={openOffers}
             >
-              Shop Audio
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => openProduct('sound-cylinder-20w')}
-            >
-              View Sound Cylinder
+              View Wallet &amp; Coupons ›
             </button>
           </div>
-        </div>
 
-        <div className="sale-banner-media">
-          <img
-            src="./images/editorial-audio.jpg"
-            alt="Deep Sound Two Studio Wireless headphones beside Sound Cylinder 20W Bluetooth speaker"
-            className="sale-banner-img"
-            loading="lazy"
-          />
+          <button
+            type="button"
+            className="ds-discover-btn"
+            onClick={() => jumpToCatalog('all', true)}
+          >
+            <span>SHOP THE SALE</span>
+            <span className="ds-discover-arrow" aria-hidden="true">›</span>
+          </button>
         </div>
       </div>
     </section>

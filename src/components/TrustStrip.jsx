@@ -1,47 +1,41 @@
 import React from 'react';
-import { ShieldIcon, TruckIcon, RefreshIcon, LockIcon } from './Icons.jsx';
 
 const ITEMS = [
   {
-    icon: TruckIcon,
-    title: 'Free Standard Delivery',
-    text: 'Complimentary shipping across India on orders over ₹1,999.',
+    num: '01',
+    title: 'Free Express Dispatch',
+    desc: 'Complimentary delivery on all orders above ₹1,999.',
   },
   {
-    icon: ShieldIcon,
+    num: '02',
     title: '1-Year Official Warranty',
-    text: 'Covered against manufacturing defects with doorstep support.',
+    desc: 'Direct Deep Sound hardware protection across India.',
   },
   {
-    icon: RefreshIcon,
+    num: '03',
     title: '7-Day Easy Replacement',
-    text: 'Quick hassle-free exchange if an item arrives damaged.',
+    desc: 'Hassle-free doorstep pickup for defective items.',
   },
   {
-    icon: LockIcon,
-    title: 'Secure Checkout',
-    text: 'Encrypted card, UPI, and Cash on Delivery payment options.',
+    num: '04',
+    title: 'Sound Coins Rewards',
+    desc: 'Earn 5% back on every order to save on your next.',
   },
 ];
 
 export default function TrustStrip() {
   return (
-    <section className="section section-tight" aria-label="Service guarantees">
-      <div className="container trust-grid">
-        {ITEMS.map((item) => {
-          const Icon = item.icon;
-          return (
-            <div className="trust-item" key={item.title}>
-              <div className="trust-icon">
-                <Icon />
-              </div>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
+    <section className="ds-trust-section" aria-label="Store guarantees">
+      <div className="container">
+        <div className="ds-trust-grid">
+          {ITEMS.map((item) => (
+            <div key={item.num} className="ds-trust-item">
+              <span className="ds-trust-num tabular">{item.num}</span>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
             </div>
-          );
-        })}
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -18,7 +18,7 @@ export default function CatalogSection() {
 
   const currentCat = categories.find((c) => c.id === selectedCategory);
   const heading = saleOnly
-    ? 'Sale Spotlight'
+    ? 'Sale Archive'
     : selectedCategory === 'all'
     ? 'All Products'
     : currentCat?.label || 'Catalog';
@@ -31,62 +31,64 @@ export default function CatalogSection() {
   };
 
   return (
-    <section id="catalog" className="section section-alt" aria-label="Product catalog">
+    <section
+      id="catalog"
+      className="ds-section ds-section-catalog"
+      aria-label="Product catalog"
+    >
       <div className="container">
-        <div className="section-head">
+        <div className="ds-section-head">
           <div>
-            <h2 className="section-title">{heading}</h2>
-            <p className="section-desc">
-              {saleOnly
-                ? 'Limited-time markdowns on bestselling wearables and audio.'
-                : 'Select a finish directly on any card or open details for full specifications.'}
-            </p>
+            <span className="ds-section-eyebrow">DEEP SOUND CATALOG</span>
+            <h2 className="ds-section-title">{heading}</h2>
           </div>
+          <span className="ds-catalog-count tabular">
+            {String(filteredProducts.length).padStart(2, '0')} ITEMS
+          </span>
         </div>
 
-        <div className="toolbar">
-          <div className="filter-pills" role="group" aria-label="Filter products">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                className={`pill${
-                  !saleOnly && selectedCategory === cat.id ? ' active' : ''
-                }`}
-                onClick={() => {
-                  setSelectedCategory(cat.id);
-                  setSaleOnly(false);
-                }}
-              >
-                {cat.label === 'All Products' ? 'All' : cat.label}
-              </button>
-            ))}
+        <div className="ds-catalog-toolbar">
+          <div className="ds-filter-tabs" role="tablist" aria-label="Filter products">
+            {categories.map((cat) => {
+              const active = !saleOnly && selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={`ds-filter-tab${active ? ' active' : ''}`}
+                  onClick={() => {
+                    setSelectedCategory(cat.id);
+                    setSaleOnly(false);
+                  }}
+                >
+                  {cat.label === 'All Products' ? 'All' : cat.label}
+                </button>
+              );
+            })}
             <button
               type="button"
-              className={`pill pill-sale${saleOnly ? ' active' : ''}`}
+              role="tab"
+              aria-selected={saleOnly}
+              className={`ds-filter-tab is-sale${saleOnly ? ' active' : ''}`}
               onClick={() => setSaleOnly((v) => !v)}
             >
               On Sale
             </button>
           </div>
 
-          <div className="toolbar-right">
-            <span className="results-label tabular">
-              {filteredProducts.length}{' '}
-              {filteredProducts.length === 1 ? 'product' : 'products'}
-            </span>
-            <select
-              className="sort-select"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              aria-label="Sort products"
-            >
-              <option value="featured">Sort: Featured</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="rating">Highest Rated</option>
-            </select>
-          </div>
+          <select
+            className="ds-sort-select"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            aria-label="Sort products"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
         </div>
 
         {searchQuery.trim() && (
@@ -115,7 +117,7 @@ export default function CatalogSection() {
             </button>
           </div>
         ) : (
-          <div className="product-grid">
+          <div className="ds-product-grid">
             {filteredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

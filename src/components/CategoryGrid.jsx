@@ -2,51 +2,53 @@ import React from 'react';
 import { useStore } from '../context/StoreContext.jsx';
 
 export default function CategoryGrid() {
-  const { categories, selectedCategory, saleOnly, jumpToCatalog, products } = useStore();
+  const { categories, selectedCategory, saleOnly, jumpToCatalog, products } =
+    useStore();
   const displayCats = categories.filter((c) => c.id !== 'all');
 
   return (
-    <section className="section section-tight" aria-label="Shop by category">
+    <section className="ds-section" aria-label="Shop by category">
       <div className="container">
-        <div className="section-head">
+        <div className="ds-section-head">
           <div>
-            <h2 className="section-title">Shop by category</h2>
-            <p className="section-desc">
-              Explore essentials across wearables and personal audio.
-            </p>
+            <span className="ds-section-eyebrow">COLLECTIONS</span>
+            <h2 className="ds-section-title">Shop by Category</h2>
           </div>
           <button
             type="button"
-            className="text-link"
+            className="ds-text-link"
             onClick={() => jumpToCatalog('all', false)}
           >
-            View all products
+            View All Products ›
           </button>
         </div>
 
-        <div className="category-grid">
-          {displayCats.map((cat) => {
+        <div className="ds-category-grid">
+          {displayCats.map((cat, idx) => {
             const count = products.filter((p) => p.category === cat.id).length;
             const isActive = !saleOnly && selectedCategory === cat.id;
             return (
               <button
                 key={cat.id}
                 type="button"
-                className={`category-card${isActive ? ' active' : ''}`}
+                className={`ds-category-card${isActive ? ' active' : ''}`}
                 onClick={() => jumpToCatalog(cat.id, false)}
               >
-                <div className="category-img-wrap">
+                <div className="ds-category-stage">
+                  <span className="ds-cat-index tabular">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
                   <img
                     src={cat.image}
                     alt={cat.label}
-                    className="category-img"
+                    className="ds-category-img"
                     loading="lazy"
                   />
                 </div>
-                <div className="category-body">
-                  <span className="category-name">{cat.label}</span>
-                  <span className="category-count tabular">
-                    {count} {count === 1 ? 'item' : 'items'}
+                <div className="ds-category-body">
+                  <span className="ds-category-name">{cat.label}</span>
+                  <span className="ds-category-count tabular">
+                    {count} {count === 1 ? 'model' : 'models'}
                   </span>
                 </div>
               </button>
